@@ -12,6 +12,8 @@ bit strings: textbook order (qubit 0 = Alice leftmost)
   E(a1,b0) = -0.258819
   E(a1,b1) = +0.258819
   S = -2.449490
+  |S| - 2 = 0.4495; |S| / (2 sqrt2) = 0.8660
+  predicted SE of S at N = 2000: 0.0316 (sqrt(2/N) = 0.0316); expected (|S| - 2)/SE = 14.21
 
 === Task 2: circuits and exact check (Statevector) ===
   pair state, textbook order |q0 q1>: {'01': '+0.707107+0.000000j', '10': '-0.707107+0.000000j'}
