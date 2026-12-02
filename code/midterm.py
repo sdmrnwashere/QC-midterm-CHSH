@@ -294,7 +294,8 @@ def error_against_shots():
         errs.append(abs(S - S_ref))
         ses.append(se)
         print(f"  N={n:>5}: S = {S:+.4f} +/- {se:.4f}, |S - S_pred| = "
-              f"{abs(S - S_ref):.4f}, seeds {sd}")
+              f"{abs(S - S_ref):.4f} = {abs(S - S_ref) / se:.2f} SE, "
+              f"seeds {sd}")
     nn = np.logspace(2, 4, 50)
     se_curve = ses[0] * np.sqrt(N_LIST[0] / nn)
     fig, ax = plt.subplots(figsize=(5.2, 3.4))
@@ -332,6 +333,11 @@ def noise_study():
         print(f"    r={r:.2f}: S = {s:+.5f}")
     ex = np.array(ex)
     absS = np.abs(ex)
+    # Change per step of 0.02 (quoted in report Section 5; arithmetic only).
+    print("  per step of 0.02: drop in |S| = "
+          + ", ".join(f"{absS[i] - absS[i + 1]:.3f}" for i in range(4))
+          + "; kept fraction = "
+          + ", ".join(f"{absS[i + 1] / absS[i]:.3f}" for i in range(4)))
     r_cross = None
     for i in range(len(EXACT_RATES) - 1):
         if (absS[i] - 2) * (absS[i + 1] - 2) <= 0 and absS[i] != absS[i + 1]:

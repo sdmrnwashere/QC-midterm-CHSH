@@ -1,5 +1,5 @@
 # EEE 6516 course environment (Python 3.12)
 qiskit==2.5.2
 qiskit-aer==0.17.2
-numpy
-matplotlib
+numpy==2.5.5
+matplotlib==3.11.2
