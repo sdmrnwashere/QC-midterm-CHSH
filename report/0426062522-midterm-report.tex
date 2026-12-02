@@ -48,13 +48,21 @@ Student ID & Family & Pair & Bob's angle $b$ & Shots $N$ & Seed \quad Error rate
 
 %% ===================================================================
 \section{Analytic prediction}\label{sec:prediction}
-\studentwrites{Fastest route: do the derivation by hand on paper, scan it to
-\texttt{report/appendix.pdf} (attached automatically after the references),
-and here write only the results with a pointer to the appendix: $E(a,b)$ for
-$\ket{\Psi^-}$, the four correlations and $S(b)$, all $b\in[0,2\pi)$ with
-$\abs{S}>2$, the largest $\abs{S}$ and where it occurs, and the numbers at
-$b=\pi/12$. Also type your $E(a,b)$ into \texttt{predicted\_E()} in
-\texttt{code/midterm.py}.}
+The full handwritten derivation is added in the Appendix; only the main results are
+given here. For the singlet, $\langle ZZ\rangle = \langle XX\rangle = -1$ and the cross
+terms vanish, so the correlator is $E(a,b) = -\cos(a-b)$, with
+$\Pr(\text{same}) = (1+E)/2$. Consequently, the four correlations are
+$-\cos b$, $-\cos b$, $-\sin b$ and $+\sin b$, and
+\begin{equation}
+S(b) = -2(\cos b + \sin b) = -2\sqrt2\,\sin\!\left(b + \tfrac{\pi}{4}\right).
+\end{equation}
+Hence, $|S| > 2$ only for $b \in (0, \pi/2) \cup (\pi, 3\pi/2)$, and the maximum
+$|S| = 2\sqrt2$ (Tsirelson's bound) occurs at $b = \pi/4$ and $5\pi/4$.
+At $b = \pi/12$, the predicted correlations are $-0.9659$, $-0.9659$, $-0.2588$ and
+$+0.2588$, which give $S = -\sqrt6 = -2.4495$. Thus, $|S|$ exceeds the classical bound
+by 0.449 and reaches 86.6\% of Tsirelson's bound. Moreover, with $N = 2\,000$ the
+expected standard error of $S$ is $\sqrt{2/N} = 0.0316$, so the violation should
+appear about 14 standard errors above 2.
 
 %% ===================================================================
 \section{Simulation method}\label{sec:method}

@@ -193,7 +193,17 @@ def predictions():
         return
     for name, a, bb in SETTINGS:
         print(f"  E({name}) = {predicted_E(a, bb):+.6f}")
-    print(f"  S = {predicted_S(B):+.6f}")
+    S = predicted_S(B)
+    print(f"  S = {S:+.6f}")
+    # Derived quantities quoted in report Section 2 (arithmetic only).
+    tsirelson = 2 * np.sqrt(2)
+    se_S = hp.se_sum(*[hp.se_expectation(predicted_E(a, bb), SHOTS)
+                       for _, a, bb in SETTINGS])
+    print(f"  |S| - 2 = {abs(S) - 2:.4f}; |S| / (2 sqrt2) = "
+          f"{abs(S) / tsirelson:.4f}")
+    print(f"  predicted SE of S at N = {SHOTS}: {se_S:.4f} "
+          f"(sqrt(2/N) = {np.sqrt(2 / SHOTS):.4f}); expected "
+          f"(|S| - 2)/SE = {(abs(S) - 2) / se_S:.2f}")
 
 
 # ---- Task 2 ----
